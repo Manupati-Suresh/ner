@@ -11,21 +11,35 @@ A Named Entity Recognition application using BERT models with both training capa
 
 ## Quick Start
 
-### 1. Clone the Repository
+### 🚀 Live Demo
+**[Try the live app on Streamlit Cloud!](https://your-app-url.streamlit.app)**
+
+### 💻 Local Development
+
+1. **Clone the Repository**
 ```bash
 git clone <your-repo-url>
 cd ner_wnut17_project
 ```
 
-### 2. Install Dependencies
+2. **Install Dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the Streamlit App
+3. **Run the Streamlit App**
 ```bash
 streamlit run streamlit_app.py
 ```
+
+### ☁️ Deploy to Streamlit Cloud
+
+1. Fork this repository
+2. Go to [share.streamlit.io](https://share.streamlit.io)
+3. Connect your GitHub account
+4. Select this repository
+5. Set main file path: `streamlit_app.py`
+6. Click "Deploy!"
 
 ## Usage
 
