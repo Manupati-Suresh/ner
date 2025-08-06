@@ -1,13 +1,37 @@
-# Named Entity Recognition (NER) Project
+# 🤖 AI Entity Extractor
 
-A Named Entity Recognition application using BERT models with both training capabilities and a Streamlit web interface for interactive predictions.
+A sophisticated Named Entity Recognition (NER) application with multiple AI models, beautiful UI, and advanced features for extracting people, organizations, locations, and other entities from text.
 
-## Features
+## ✨ Features
 
-- **Pretrained Model Demo**: Interactive Streamlit app using a pretrained BERT model
-- **Custom Training**: Train your own NER model on the WNUT-17 dataset
-- **Web Interface**: User-friendly interface for testing NER predictions
-- **Entity Highlighting**: Color-coded entity visualization
+### 🎯 Multiple AI Models
+- **Rule-based NER**: Lightning-fast pattern matching (offline)
+- **SpaCy NER**: Balanced speed and accuracy 
+- **BERT NER**: State-of-the-art transformer model (best quality)
+
+### 🎨 Beautiful Interface
+- Modern gradient design with custom CSS
+- Responsive layout that works on all devices
+- Interactive sidebar with real-time controls
+- Color-coded entity highlighting
+
+### 📊 Advanced Analytics
+- Real-time processing metrics
+- Confidence score analysis
+- Session statistics and history
+- Entity type distribution
+
+### 💾 Export Capabilities
+- JSON format for developers
+- CSV format for data analysis
+- TXT format for reports
+- One-click download buttons
+
+### 🛡️ Robust Architecture
+- Multiple model fallbacks for reliability
+- SSL error handling
+- Graceful degradation when models fail
+- Comprehensive error handling
 
 ## Quick Start
 
@@ -50,12 +74,25 @@ The Streamlit app provides an immediate way to test NER predictions:
 - Try the provided example sentences
 - View entities with confidence scores and color coding
 
-### Entity Types
-The pretrained model recognizes:
-- **PERSON** (blue): Names of people
-- **ORGANIZATION** (green): Companies, institutions
-- **LOCATION** (red): Places, countries, cities
-- **MISCELLANEOUS** (orange): Other named entities
+### 🏷️ Entity Types
+The AI models recognize:
+- **👤 PERSON** (blue): Names of people, celebrities, historical figures
+- **🏢 ORGANIZATION** (green): Companies, institutions, government bodies
+- **📍 LOCATION** (orange): Places, countries, cities, landmarks
+- **🏷️ MISCELLANEOUS** (pink): Other named entities, events, products
+
+### 🎛️ Interactive Controls
+- **Model Selection**: Choose between speed and accuracy
+- **Confidence Scores**: Toggle confidence display
+- **Entity Highlighting**: Visual text highlighting
+- **Case Sensitivity**: Control pattern matching
+- **Real-time Stats**: Session analytics
+
+### 📈 Performance Metrics
+- **Processing Time**: Real-time analysis speed
+- **Confidence Scores**: AI model certainty
+- **Entity Count**: Total entities found
+- **Type Distribution**: Entity category breakdown
 
 ### Custom Training (Optional)
 To train your own model on WNUT-17 dataset:
