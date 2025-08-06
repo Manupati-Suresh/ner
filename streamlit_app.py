@@ -83,8 +83,8 @@ with st.sidebar:
     # Model selection
     model_option = st.selectbox(
         "Choose NER Model:",
-        ["Rule-based (Fast)", "Spacy (Medium)", "BERT (Best Quality)"],
-        help="Select the model based on your needs"
+        ["Rule-based (Fast & Reliable)", "BERT (Best Quality)", "Spacy (Medium - if available)"],
+        help="Select the model based on your needs. Rule-based is always available, BERT provides best quality."
     )
     
     # Analysis options
@@ -170,39 +170,54 @@ def load_spacy_model():
     """Load spaCy model with error handling"""
     try:
         import spacy
+        # Try to load the model
         nlp = spacy.load("en_core_web_sm")
         return nlp
-    except:
+    except OSError:
+        # Model not found, try to download it
+        try:
+            import subprocess
+            subprocess.run(["python", "-m", "spacy", "download", "en_core_web_sm"], check=True)
+            nlp = spacy.load("en_core_web_sm")
+            return nlp
+        except:
+            return None
+    except Exception:
         return None
 
 def spacy_ner(text: str) -> List[Dict[str, Any]]:
-    """SpaCy-based NER"""
-    nlp = load_spacy_model()
-    if nlp is None:
-        return rule_based_ner(text)
-    
-    doc = nlp(text)
-    entities = []
-    
-    for ent in doc.ents:
-        # Map spaCy labels to our format
-        label_map = {
-            'PERSON': 'PER',
-            'ORG': 'ORG', 
-            'GPE': 'LOC',
-            'LOC': 'LOC',
-            'MISC': 'MISC'
-        }
+    """SpaCy-based NER with fallback to rule-based"""
+    try:
+        nlp = load_spacy_model()
+        if nlp is None:
+            st.info("SpaCy model not available, using rule-based NER instead.")
+            return rule_based_ner(text)
         
-        entities.append({
-            'word': ent.text,
-            'entity_group': label_map.get(ent.label_, 'MISC'),
-            'start': ent.start_char,
-            'end': ent.end_char,
-            'score': 0.90
-        })
-    
-    return entities
+        doc = nlp(text)
+        entities = []
+        
+        for ent in doc.ents:
+            # Map spaCy labels to our format
+            label_map = {
+                'PERSON': 'PER',
+                'ORG': 'ORG', 
+                'GPE': 'LOC',
+                'LOC': 'LOC',
+                'MISC': 'MISC'
+            }
+            
+            entities.append({
+                'word': ent.text,
+                'entity_group': label_map.get(ent.label_, 'MISC'),
+                'start': ent.start_char,
+                'end': ent.end_char,
+                'score': 0.90
+            })
+        
+        return entities
+    except Exception as e:
+        st.info(f"SpaCy model failed ({str(e)[:50]}...), using rule-based NER instead.")
+        return rule_based_ner(text)
 
 # BERT NER (best quality)
 @st.cache_resource
@@ -277,9 +292,9 @@ if st.button("🚀 Analyze Text", type="primary", use_container_width=True):
         
         with st.spinner("🔍 Analyzing text with AI..."):
             # Select NER function based on model choice
-            if model_option == "Rule-based (Fast)":
+            if model_option == "Rule-based (Fast & Reliable)":
                 results = rule_based_ner(sentence)
-            elif model_option == "Spacy (Medium)":
+            elif model_option == "Spacy (Medium - if available)":
                 results = spacy_ner(sentence)
             else:  # BERT
                 results = bert_ner(sentence)
